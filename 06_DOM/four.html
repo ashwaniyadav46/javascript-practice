@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <ul class="language">
+    <li>HTML</li>
+    </ul>
+    
+</body>
+<script>
+    function addLanguage(lang) {
+        const ul = document.querySelector('.language');
+        const li = document.createElement('li');
+        li.innerText = lang;
+        ul.appendChild(li);
+    }
+    addLanguage('CSS');
+    addLanguage('JavaScript');
+    function addoptilanguage(lang) {
+        
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(lang));
+        document.querySelector('.language').appendChild(li);
+        
+    } // this is another way to add text node to the li element and it is optimal way to add text node to the li element because it does not create a new text node every time we call the function.
+    addoptilanguage('Python');
+    addoptilanguage('Java');
+    //edit
+    const secondlang = document.querySelector('li:nth-child(2)');
+    // secondlang.innerHTML = 'CSS';
+    const newli = document.createElement('li');
+    newli.textContent = 'C++';
+    secondlang.replaceWith(newli);
+    const firstlang = document.querySelector('li:first-child');
+    firstlang.outerHTML = '<li>HTML5</li>';
+    const lastlang = document.querySelector('li:last-child');
+    lastlang.remove();
+
+    
+
+
+</script>
+</html>
