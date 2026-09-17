@@ -38,7 +38,7 @@
     const firstlang = document.querySelector('li:first-child');
     firstlang.outerHTML = '<li>HTML5</li>';
     const lastlang = document.querySelector('li:last-child');
-    lastlang.remove();
+    lastlang.remove(); // this is the optimal way to remove an element from the DOM because it does not create a new element every time we call the function.
 
     
 
